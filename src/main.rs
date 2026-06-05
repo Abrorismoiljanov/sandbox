@@ -23,19 +23,25 @@ async fn main() {
     const HEIGHT: usize = 150;
     let mut cells = [[CellType::Empty; WIDTH]; HEIGHT];
 
-    for x in 0..WIDTH {
-        cells[HEIGHT - 1][x] = CellType::Wall;
-    }
-
     let mut ptype = CellType::Sand;
 
     loop {
         clear_background(BLACK);
 
-        if is_key_pressed(KeyCode::Key1) {
-            ptype = CellType::Sand;
-        } else if is_key_pressed(KeyCode::Key2) {
-            ptype = CellType::Water;
+        if let Some(key) = get_last_key_pressed() {
+            match key {
+                KeyCode::Key1 => ptype = CellType::Sand,
+                KeyCode::Key2 => ptype = CellType::Water,
+                KeyCode::Key3 => ptype = CellType::Wall,
+                KeyCode::Key0 => {
+                    for x in 0..HEIGHT {
+                        for y in 0..WIDTH {
+                            cells[x][y] = CellType::Empty;
+                        }
+                    }
+                }
+                _ => {}
+            }
         }
 
         let mp = mouse_position();
@@ -44,6 +50,9 @@ async fn main() {
         if cell_x < WIDTH && cell_y < HEIGHT {
             if is_mouse_button_down(MouseButton::Left) {
                 cells[cell_y][cell_x] = ptype;
+            }
+            if is_mouse_button_down(MouseButton::Right) {
+                cells[cell_y][cell_x] = CellType::Empty;
             }
         }
         for y in (0..HEIGHT - 1).rev() {
@@ -72,10 +81,16 @@ async fn main() {
                         cells[y + 1][x] = CellType::Water;
                         cells[y][x] = CellType::Empty;
                     } else if gen_range(0, 2) == 0 {
-                        if x + 1 < WIDTH && cells[y + 1][x + 1] == CellType::Empty {
+                        if x + 1 < WIDTH
+                            && cells[y + 1][x + 1] == CellType::Empty
+                            && cells[y][x + 1] == CellType::Empty
+                        {
                             cells[y + 1][x + 1] = CellType::Water;
                             cells[y][x] = CellType::Empty;
-                        } else if x > 0 && cells[y + 1][x - 1] == CellType::Empty {
+                        } else if x > 0
+                            && cells[y + 1][x - 1] == CellType::Empty
+                            && cells[y][x - 1] == CellType::Empty
+                        {
                             cells[y + 1][x - 1] = CellType::Water;
                             cells[y][x] = CellType::Empty;
                         } else if x + 1 < WIDTH && cells[y][x + 1] == CellType::Empty {

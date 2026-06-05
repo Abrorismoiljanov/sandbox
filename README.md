@@ -6,11 +6,14 @@ Click and drag to place sand and water. Watch them fall, pile up, and interact.
 
 ## Controls
 
-| Key | Action |
-|-----|--------|
+| Input | Action |
+|-------|--------|
 | `1` | Select Sand |
 | `2` | Select Water |
+| `3` | Select Wall |
+| `0` | Clear everything |
 | Left-click + drag | Place selected material |
+| Right-click + drag | Erase cells |
 
 ## Installation
 
