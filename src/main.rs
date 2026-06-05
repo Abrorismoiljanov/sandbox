@@ -1,4 +1,4 @@
-use macroquad::prelude::*;
+use macroquad::{prelude::*, rand::gen_range};
 
 #[derive(Clone, Copy, PartialEq)]
 enum CellType {
@@ -54,10 +54,14 @@ async fn main() {
                         cells[y][x] = CellType::Empty;
                     } else {
                         if cells[y + 1][x] == CellType::Sand {
-                            if x + 1 < WIDTH && cells[y + 1][x + 1] == CellType::Empty {
+                            if x + 1 < WIDTH && cells[y + 1][x + 1] == CellType::Empty
+                                || x + 1 < WIDTH && cells[y + 1][x + 1] == CellType::Water
+                            {
                                 cells[y + 1][x + 1] = CellType::Sand;
                                 cells[y][x] = CellType::Empty;
-                            } else if x > 0 && cells[y + 1][x - 1] == CellType::Empty {
+                            } else if x > 0 && cells[y + 1][x - 1] == CellType::Empty
+                                || x > 0 && cells[y + 1][x - 1] == CellType::Water
+                            {
                                 cells[y + 1][x - 1] = CellType::Sand;
                                 cells[y][x] = CellType::Empty;
                             }
@@ -67,21 +71,19 @@ async fn main() {
                     if cells[y + 1][x] == CellType::Empty {
                         cells[y + 1][x] = CellType::Water;
                         cells[y][x] = CellType::Empty;
-                    } else {
-                        if cells[y + 1][x] == CellType::Water {
-                            if x + 1 < WIDTH && cells[y + 1][x + 1] == CellType::Empty {
-                                cells[y + 1][x + 1] = CellType::Water;
-                                cells[y][x] = CellType::Empty;
-                            } else if x > 0 && cells[y + 1][x - 1] == CellType::Empty {
-                                cells[y + 1][x - 1] = CellType::Water;
-                                cells[y][x] = CellType::Empty;
-                            } else if x + 1 < WIDTH && cells[y][x + 1] == CellType::Empty {
-                                cells[y][x + 1] = CellType::Water;
-                                cells[y][x] = CellType::Empty;
-                            } else if x > 0 && cells[y][x - 1] == CellType::Empty {
-                                cells[y][x - 1] = CellType::Water;
-                                cells[y][x] = CellType::Empty;
-                            }
+                    } else if gen_range(0, 2) == 0 {
+                        if x + 1 < WIDTH && cells[y + 1][x + 1] == CellType::Empty {
+                            cells[y + 1][x + 1] = CellType::Water;
+                            cells[y][x] = CellType::Empty;
+                        } else if x > 0 && cells[y + 1][x - 1] == CellType::Empty {
+                            cells[y + 1][x - 1] = CellType::Water;
+                            cells[y][x] = CellType::Empty;
+                        } else if x + 1 < WIDTH && cells[y][x + 1] == CellType::Empty {
+                            cells[y][x + 1] = CellType::Water;
+                            cells[y][x] = CellType::Empty;
+                        } else if x > 0 && cells[y][x - 1] == CellType::Empty {
+                            cells[y][x - 1] = CellType::Water;
+                            cells[y][x] = CellType::Empty;
                         }
                     }
                 }
